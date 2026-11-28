@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Installation
 
-Kora Skills is a config-driven, server-authoritative XP system: eight skills (mining, smelting, fishing, crafting, cooking, metal detecting, computing, hacking) each levelled 1–99 on a RuneScape-style cumulative curve, shown in a kora_lib AppShell progression panel, and optionally used to make a resource's own skill-check minigame easier at higher levels.
+Kora Skills is a config-driven, server-authoritative XP system: nine skills (mining, smelting, fishing, crafting, cooking, metal detecting, computing, hacking, bus driving) each levelled 1–99 on a RuneScape-style cumulative curve, shown in a kora_lib AppShell progression panel, and optionally used to make a resource's own skill-check minigame easier at higher levels.
 
 ## Install Kora Skills
 
