@@ -5,7 +5,7 @@ Config = {
     command = 'skills',
     keyMapping = 'F4',
 
-    skillOrder = { 'mining', 'smelting', 'fishing', 'crafting', 'cooking', 'metaldetecting', 'computing', 'hacking' },
+    skillOrder = { 'mining', 'smelting', 'fishing', 'crafting', 'cooking', 'metaldetecting', 'computing', 'hacking', 'busdriving' },
     skills = {
         mining = {
             label = 'Mining', icon = 'Hammer',
@@ -36,6 +36,8 @@ Config = {
             label = 'Hacking', icon = 'Terminal',
             skillCheck = { hacking = { solutionsize = -1 }, circuit = { nodeCount = -1 } },
         },
+        -- Awarded by kora_businesses' bus job; the level unlocks routes and raises pay.
+        busdriving = { label = 'Bus Driving', icon = 'bus' },
     },
 }
 exports('GetSkillsData', function()

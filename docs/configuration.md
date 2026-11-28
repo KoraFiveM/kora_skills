@@ -18,10 +18,10 @@ At load, `shared/curve.lua` validates the config and raises an error if it is in
 | `maxAward` | `100000` | Largest XP amount a single `addRep` call may award. |
 | `command` | `'skills'` | Command that opens the panel. |
 | `keyMapping` | `'F4'` | Default keyboard key for the same command (`RegisterKeyMapping`, description "Open your skills"). Players can rebind it in FiveM settings. |
-| `skillOrder` | eight skills | Ordered list of skill ids. Controls panel and data order. |
-| `skills` | eight skills | Map of skill id to its definition. |
+| `skillOrder` | nine skills | Ordered list of skill ids. Controls panel and data order. |
+| `skills` | nine skills | Map of skill id to its definition. |
 
-Default skills: `mining`, `smelting`, `fishing`, `crafting`, `cooking`, `metaldetecting`, `computing`, `hacking`.
+Default skills: `mining`, `smelting`, `fishing`, `crafting`, `cooking`, `metaldetecting`, `computing`, `hacking`, `busdriving` (used by the kora_businesses bus job).
 
 ## Skill definition
 
@@ -36,7 +36,7 @@ mining = {
 },
 ```
 
-`skillCheck` is explained in [Skill checks](./skill-checks.md). Default icons: Hammer, Flame, Activity, ShoppingBag, Star, Search, Cpu and Terminal.
+`skillCheck` is explained in [Skill checks](./skill-checks.md). Default icons: Hammer, Flame, Activity, ShoppingBag, Star, Search, Cpu, Terminal and `bus` (a FontAwesome name, because the panel's Lucide set has no bus icon).
 
 ## Adding or removing a skill
 
