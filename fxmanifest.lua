@@ -3,7 +3,7 @@ game 'gta5'
 lua54 'yes'
 
 name 'kora_skills'
-author 'qbcore2'
+author 'Jamie'
 version '1.0.0'
 description 'Config-driven XP skills with kora_lib AppShell progression graphs'
 
