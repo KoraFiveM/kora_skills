@@ -67,7 +67,7 @@ All declared in `fxmanifest.lua` with `dependency`:
 
 ## Testing
 
-- `bash test/run.sh` runs the offline Lua smoke tests in `test/smoke/` (curve, database, server). It uses `lua` or the interpreter in the `LUA` environment variable and does not start FiveM.
+- `bash .workspace/test/run.sh` runs the offline Lua smoke tests in `.workspace/test/smoke/` (curve, database, server). It uses `lua` or the interpreter in the `LUA` environment variable and does not start FiveM.
 - `tests/checklist-character-and-ui.feature` holds manual QA scenarios for `kora_qa` (registered with `qa_feature` in `fxmanifest.lua`).
 
 ## Related pages
