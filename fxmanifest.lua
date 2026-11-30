@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'kora_skills'
 author 'qbcore2'
-version '0.2.2'
+version '1.0.0'
 description 'Config-driven XP skills with kora_lib AppShell progression graphs'
 
 dependency 'kora_lib'
