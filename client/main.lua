@@ -17,7 +17,6 @@ end
 local function formatNumber(value)
     local formatted = tostring(math.floor(tonumber(value) or 0))
     while true do
-        Wait(0)
         local nextValue, count = formatted:gsub('^(%-?%d+)(%d%d%d)', '%1,%2')
         formatted = nextValue
         if count == 0 then return formatted end
