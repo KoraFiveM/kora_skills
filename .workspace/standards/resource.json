@@ -19,16 +19,16 @@
       "fxmanifest.lua"
     ],
     "test": [
-      "test/harness.lua",
-      "test/smoke/curve.lua",
-      "test/smoke/database.lua",
-      "test/smoke/server.lua"
+      ".workspace/test/harness.lua",
+      ".workspace/test/smoke/curve.lua",
+      ".workspace/test/smoke/database.lua",
+      ".workspace/test/smoke/server.lua"
     ]
   },
   "exclude": [
     ".git/*",
     ".github/*",
-    ".standards/*",
+    ".workspace/standards/*",
     "node_modules/*",
     "**/node_modules/*",
     "vendor/*",

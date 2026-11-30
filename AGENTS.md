@@ -1,6 +1,6 @@
 # kora_skills agent guide
 
-`kora_skills` is a Kora XP skill resource: per-character XP per configured skill stored in SQL, a level curve, server/client exports, and a `kora_lib` AppShell progression panel. Layout: `fxmanifest.lua`, `config.lua` (shared config and the `GetSkillsData` export), `shared/curve.lua` (config validation and level maths), `server/schema.lua` and `server/database.lua` (tables and queries), `server/main.lua` (exports, award logic, callback), `client/main.lua` (panel, commands, client exports), `test/smoke/` (offline Lua tests) and `tests/` (kora_qa feature files).
+`kora_skills` is a Kora XP skill resource: per-character XP per configured skill stored in SQL, a level curve, server/client exports, and a `kora_lib` AppShell progression panel. Layout: `fxmanifest.lua`, `config.lua` (shared config and the `GetSkillsData` export), `shared/curve.lua` (config validation and level maths), `server/schema.lua` and `server/database.lua` (tables and queries), `server/main.lua` (exports, award logic, callback), `client/main.lua` (panel, commands, client exports), `.workspace/test/smoke/` (offline Lua tests) and `tests/` (kora_qa feature files).
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 
