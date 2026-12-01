@@ -52,7 +52,7 @@ If a player already has skill XP stored as kora_core character metadata under th
 
 - The first time a character's skills are loaded, `KoraSkillsDatabase.load` checks for a `kora_skills_profiles` row by citizen ID. If there is none, it imports the legacy metadata blob (via `KoraSkills.normalise`) into `kora_skills_progress` inside one transaction, then creates the profile row as a one-way marker.
 - After that import, the metadata key is cleared with `exports.kora_core:setMetaData(source, Config.legacyMetadataKey, nil)` — so a later external write to that metadata key is never re-imported or mistaken for authoritative progress.
-- A character with no profile row and no legacy metadata simply starts every configured skill at 0 XP (rows are still inserted so later reads are O(1)).
+- A character with no profile row and no legacy metadata starts every configured skill at 0 XP (rows are still inserted so later reads are O(1)).
 
 ## Requirements
 
