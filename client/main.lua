@@ -3,7 +3,9 @@ local skills = {}
 local appOpen = false
 
 local function skillLabel(name)
-    if type(name) ~= 'string' then return Kora.lang('fallback_skill') end
+    if type(name) ~= 'string' then
+        return Kora.lang('fallback_skill')
+    end
     local definition = Config.skills[name]
     return definition and definition.label or Kora.lang('fallback_skill')
 end
@@ -19,14 +21,18 @@ local function formatNumber(value)
     while true do
         local nextValue, count = formatted:gsub('^(%-?%d+)(%d%d%d)', '%1,%2')
         formatted = nextValue
-        if count == 0 then return formatted end
+        if count == 0 then
+            return formatted
+        end
     end
 end
 
 local function orderedSkills()
     local result = {}
     for _, name in ipairs(Config.skillOrder) do
-        if skills[name] then result[#result + 1] = skills[name] end
+        if skills[name] then
+            result[#result + 1] = skills[name]
+        end
     end
     return result
 end
@@ -53,7 +59,8 @@ local function appDefinition()
             skill = { label = skillLabel(data.name), icon = data.icon },
             level = Kora.lang('level_progress_compact', data.level, data.maxLevel),
             xp = formatNumber(data.xp),
-            next = data.level == data.maxLevel and Kora.lang('max_level') or Kora.lang('xp_to_next_level', formatNumber(data.xpToNextLevel)),
+            next = data.level == data.maxLevel and Kora.lang('max_level')
+                or Kora.lang('xp_to_next_level', formatNumber(data.xpToNextLevel)),
         }
     end
 
@@ -66,27 +73,48 @@ local function appDefinition()
         height = 720,
         navigation = {
             {
-                id = 'overview', label = Kora.lang('overview'), icon = 'Activity',
+                id = 'overview',
+                label = Kora.lang('overview'),
+                icon = 'Activity',
                 content = {
                     title = Kora.lang('your_progression'),
                     description = Kora.lang('progression_description'),
                     blocks = {
-                        { type = 'stats', items = {
-                            { label = Kora.lang('total_experience'), value = formatNumber(totalXp), icon = 'Star', tone = 'primary' },
-                            { label = Kora.lang('combined_levels'), value = totalLevels, icon = 'Activity' },
-                            { label = Kora.lang('tracked_skills'), value = #progress, icon = 'List' },
-                        } },
-                        { type = 'progress', id = 'skill-graph', title = Kora.lang('experience_graph'), items = progress },
+                        {
+                            type = 'stats',
+                            items = {
+                                {
+                                    label = Kora.lang('total_experience'),
+                                    value = formatNumber(totalXp),
+                                    icon = 'Star',
+                                    tone = 'primary',
+                                },
+                                { label = Kora.lang('combined_levels'), value = totalLevels, icon = 'Activity' },
+                                { label = Kora.lang('tracked_skills'), value = #progress, icon = 'List' },
+                            },
+                        },
+                        {
+                            type = 'progress',
+                            id = 'skill-graph',
+                            title = Kora.lang('experience_graph'),
+                            items = progress,
+                        },
                     },
                 },
             },
             {
-                id = 'details', label = Kora.lang('details'), icon = 'List',
+                id = 'details',
+                label = Kora.lang('details'),
+                icon = 'List',
                 content = {
                     title = Kora.lang('skill_details'),
                     blocks = {
-                        { type = 'table', id = 'skills-table', searchable = true,
-                            searchPlaceholder = Kora.lang('search_skills'), pageSize = 10,
+                        {
+                            type = 'table',
+                            id = 'skills-table',
+                            searchable = true,
+                            searchPlaceholder = Kora.lang('search_skills'),
+                            pageSize = 10,
                             columns = {
                                 { key = 'skill', label = Kora.lang('skill') },
                                 { key = 'level', label = Kora.lang('level'), align = 'center' },
@@ -104,11 +132,15 @@ local function appDefinition()
 end
 
 local function render()
-    if appOpen then Kora.nui.registerApp(appDefinition()) end
+    if appOpen then
+        Kora.nui.registerApp(appDefinition())
+    end
 end
 
 local function open()
-    if appOpen then return end
+    if appOpen then
+        return
+    end
     local current = Kora.callback.trigger('kora_skills:server:getAll')
     if type(current) ~= 'table' or next(current) == nil then
         return Kora.notify.send({ title = Kora.lang('title'), message = Kora.lang('unavailable'), type = 'error' })
@@ -121,7 +153,9 @@ local function open()
 end
 
 RegisterNetEvent('kora_skills:client:levelledUp', function(data)
-    if type(data) ~= 'table' then return end
+    if type(data) ~= 'table' then
+        return
+    end
     Kora.notify.send({
         title = Kora.lang('level_up_title'),
         message = Kora.lang('level_up_message', skillLabel(data.name), tonumber(data.level) or 1),
@@ -144,7 +178,9 @@ end)
 readSkills()
 
 exports('getRep', function(skill)
-    if skill == nil then return skills end
+    if skill == nil then
+        return skills
+    end
     return skills[skill]
 end)
 
@@ -169,7 +205,9 @@ exports('getSkillCheckOptions', function(skill, gameType, options)
     end
 
     local result = {}
-    for key, value in pairs(options or {}) do result[key] = value end
+    for key, value in pairs(options or {}) do
+        result[key] = value
+    end
 
     local ratio = Config.maxLevel == 1 and 1 or (data.level - 1) / (Config.maxLevel - 1)
     for field, delta in pairs(modifiers) do
