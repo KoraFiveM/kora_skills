@@ -58,17 +58,31 @@ end
 
 local function cloneOptions(options)
     local clone = {}
-    for key, value in pairs(options or {}) do clone[key] = value end
+    for key, value in pairs(options or {}) do
+        clone[key] = value
+    end
     return clone
 end
 
 local CHECK_BOUNDS = {
-    lockpick = { tolerance = { min = 0.03, max = 0.35 }, speed = { min = 0.3, max = 4.0 }, timeLimit = { min = 2000, max = 60000 } },
-    skillbar = { zoneSize = { min = 0.05, max = 0.6 }, speed = { min = 0.3, max = 4.0 }, timeLimit = { min = 1500, max = 30000 } },
+    lockpick = {
+        tolerance = { min = 0.03, max = 0.35 },
+        speed = { min = 0.3, max = 4.0 },
+        timeLimit = { min = 2000, max = 60000 },
+    },
+    skillbar = {
+        zoneSize = { min = 0.05, max = 0.6 },
+        speed = { min = 0.3, max = 4.0 },
+        timeLimit = { min = 1500, max = 30000 },
+    },
     circuit = { nodeCount = { min = 2, max = 8, integer = true }, timeLimit = { min = 3000, max = 60000 } },
     mash = { requiredPresses = { min = 3, max = 100, integer = true }, timeLimit = { min = 1000, max = 30000 } },
     pinpad = { digits = { min = 3, max = 8, integer = true }, timeLimit = { min = 3000, max = 60000 } },
-    quiz = { correctRequired = { min = 1, max = 20, integer = true }, timePerQuestion = { min = 2000, max = 120000 }, timeLimit = { min = 2000, max = 600000 } },
+    quiz = {
+        correctRequired = { min = 1, max = 20, integer = true },
+        timePerQuestion = { min = 2000, max = 120000 },
+        timeLimit = { min = 2000, max = 600000 },
+    },
     wordguess = { guesses = { min = 1, max = 26, integer = true }, timeLimit = { min = 5000, max = 300000 } },
     wordscramble = { timeLimit = { min = 3000, max = 300000 } },
     keys = { amount = { min = 1, max = 30, integer = true }, timeLimit = { min = 1000, max = 300000 } },
@@ -103,7 +117,9 @@ local function getRep(source, skill)
     if not skills then
         return nil, err
     end
-    if skill == nil then return skills end
+    if skill == nil then
+        return skills
+    end
     if type(skill) ~= 'string' or not Config.skills[skill] then
         return nil, 'unknown skill'
     end
@@ -150,12 +166,8 @@ local function addRepLocked(source, skill, amount)
     if type(player) ~= 'table' then
         return false, 'player has no active character'
     end
-    local xp, writeErr = KoraSkillsDatabase.addXp(
-        player.citizenid,
-        skill,
-        amount,
-        KoraSkills.xpForLevel(Config.maxLevel)
-    )
+    local xp, writeErr =
+        KoraSkillsDatabase.addXp(player.citizenid, skill, amount, KoraSkills.xpForLevel(Config.maxLevel))
     if not xp then
         return false, writeErr
     end
@@ -187,7 +199,9 @@ local function addRep(source, skill, amount, location, distance)
         end
     end
 
-    while awardLocks[source] do Wait(0) end
+    while awardLocks[source] do
+        Wait(0)
+    end
     awardLocks[source] = true
     local results = table.pack(pcall(addRepLocked, source, skill, amount))
     awardLocks[source] = nil
@@ -200,7 +214,11 @@ end
 AddEventHandler('kora_skills:server:databaseReady', function()
     local registered, err = exports.kora_core:registerPlayerDataField('skills', loadPlayerSkills)
     if not registered then
-        Kora.logging.error('playerdata.register_failed', 'Could not register PlayerData.skills', { error = tostring(err) })
+        Kora.logging.error(
+            'playerdata.register_failed',
+            'Could not register PlayerData.skills',
+            { error = tostring(err) }
+        )
     end
 end)
 

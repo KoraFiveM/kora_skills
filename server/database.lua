@@ -93,7 +93,10 @@ end
 
 CreateThread(function()
     while not Kora.sql.ready(60000) do
-        Kora.logging.warn('schema.waiting_for_sql', 'Still waiting for kora_sql; schema setup will resume automatically')
+        Kora.logging.warn(
+            'schema.waiting_for_sql',
+            'Still waiting for kora_sql; schema setup will resume automatically'
+        )
     end
     local reports, err = Kora.sql.ensureTables(KoraSkillsSchema)
     if err then
