@@ -132,7 +132,7 @@ end)
 RegisterCommand(Config.command, open, false)
 RegisterKeyMapping(Config.command, Kora.lang('open_skills'), 'keyboard', Config.keyMapping)
 
-AddEventHandler('QBCore:Client:OnPlayerLoaded', function()
+RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
     readSkills()
 end)
 
